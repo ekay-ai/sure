@@ -1,0 +1,83 @@
+http://127.0.0.1:37019/budgets/dec-2026?owner=household
+
+Skip to main content
+Home
+Transactions
+Reports
+Budgets
+(opens in new tab)
+BD
+All
+Assets
+Debts
+New asset
+Cash
+$20,000.00
+0.0%
+Investments
+$10,000.00
+0.0%
+Crypto
+$10,000.00
+0.0%
+Properties
+$550,000.00
+0.0%
+Vehicles
+$18,000.00
+0.0%
+Other Assets
+$550.00
+0.0%
+Home
+Budgets
+December 2026
+Today
+Spent
+$30.00
+of $5,000.00
+Budgeted
+Actual
+Expected income
+$7,000.00
+$100.00 earned
+$6,900.00 left
+Budgeted
+$5,000.00
+$30.00 spent
+$4,970.00 left
+Categories
+All
+Over Budget
+On Track
+Edit
+OVER BUDGET
+·
+1
+AMOUNT
+Food & Drink
+Over Budget
+Spent: $10.00
+Over by: $10.00
+ON TRACK
+·
+2
+AMOUNT
+Dining Out
+On Track
+Spent: $20.00
+Budgeted:
+$100.00
+-$50.00 overspend carried over
+$1.11 suggested per day for 27 remaining days
+Remaining: $30.00
+Uncategorized
+On Track
+Spent: $0.00
+Budgeted:
+$4,900.00
+$181.48 suggested per day for 27 remaining days
+Remaining: $4,900.00
+Chats
+First Chat
+less than a minute ago

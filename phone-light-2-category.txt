@@ -1,0 +1,31 @@
+http://127.0.0.1:37019/budgets/dec-2026/budget_categories/bed9d498-0c6d-4acd-8434-ed242bd36a0c?owner=household
+
+Skip to main content
+BD
+Category
+Dining Out
+$20.00 / $100.00
+OVERVIEW
+Dec 2026 spending
+$20.00
+Status
+$30.00
+left
+Budgeted
+$100.00
+Overspend carried over
+-$50.00
+Monthly average spending
+$85.00
+Monthly median spending
+$85.00
+RECENT TRANSACTIONS
+DEC 03
+Restaurant
+$20.00
+View all category transactions
+Home
+Transactions
+Reports
+Budgets
+Assistant

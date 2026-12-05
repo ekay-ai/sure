@@ -1,0 +1,3 @@
+last month rolled_over_amount: 0.0
+this month rolled_over_amount: -50.0
+this month available_to_spend: 30.0

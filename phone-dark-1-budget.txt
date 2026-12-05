@@ -1,0 +1,56 @@
+http://127.0.0.1:37019/budgets/dec-2026?owner=household
+
+Skip to main content
+BD
+December 2026
+Today
+Spent
+$30.00
+of $5,000.00
+Budgeted
+Actual
+Expected income
+$7,000.00
+$100.00 earned
+$6,900.00 left
+Budgeted
+$5,000.00
+$30.00 spent
+$4,970.00 left
+Categories
+Edit
+All
+Over Budget
+On Track
+OVER BUDGET
+·
+1
+AMOUNT
+Food & Drink
+Over Budget
+Spent: $10.00
+Over by: $10.00
+ON TRACK
+·
+2
+AMOUNT
+Dining Out
+On Track
+Spent: $20.00
+Budgeted:
+$100.00
+-$50.00 overspend carried over
+$1.11 suggested per day for 27 remaining days
+Remaining: $30.00
+Uncategorized
+On Track
+Spent: $0.00
+Budgeted:
+$4,900.00
+$181.48 suggested per day for 27 remaining days
+Remaining: $4,900.00
+Home
+Transactions
+Reports
+Budgets
+Assistant
