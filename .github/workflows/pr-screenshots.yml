@@ -1,0 +1,69 @@
+name: PR screenshots and focused tests
+
+on:
+  push:
+    branches: [ pr-screenshots ]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PLAID_CLIENT_ID: foo
+      PLAID_SECRET: bar
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432 # pipelock:ignore
+      REDIS_URL: redis://localhost:6379
+      RAILS_ENV: test
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: [ "5432:5432" ]
+        options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=3
+      redis:
+        image: redis
+        ports: [ "6379:6379" ]
+        options: --health-cmd="redis-cli ping" --health-interval=10s --health-timeout=5s --health-retries=3
+    steps:
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y google-chrome-stable curl libvips postgresql-client libpq-dev
+          sudo rm -f /usr/bin/chromedriver
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+      - uses: ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0 # v1.342.0
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+      - name: DB setup
+        run: |
+          bin/rails db:create
+          bin/rails db:schema:load
+          bin/rails test:prepare
+      - name: Focused tests
+        continue-on-error: true
+        run: |
+          mkdir -p tmp/pr_screenshots
+          files=$(grep -rlE 'carry_overspend|RolloverCalculator|rolled_over|DataImporter|budget_categor|Budget\b' test --include='*_test.rb' | grep -v '^test/system/' | sort)
+          echo "$files" > tmp/pr_screenshots/test-files.txt
+          set -o pipefail
+          bin/rails test $files 2>&1 | tee tmp/pr_screenshots/tests.log
+      - name: Screenshots
+        continue-on-error: true
+        run: DISABLE_PARALLELIZATION=true bin/rails test test/system/carry_overspend_screenshots_test.rb 2>&1 | tee -a tmp/pr_screenshots/system.log
+      - name: Publish results to the pr-screenshots-out branch
+        if: always()
+        run: |
+          cp -r tmp/screenshots tmp/pr_screenshots/failures 2>/dev/null || true
+          cd tmp/pr_screenshots
+          git init -q -b pr-screenshots-out
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Results for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" pr-screenshots-out
